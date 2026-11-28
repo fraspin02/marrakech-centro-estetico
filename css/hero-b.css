@@ -52,7 +52,7 @@
   .hb-bg { bottom: auto; height: var(--hb-img); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
   .hb-bg video { object-position: 50% 30%; }
   .hb-bg::after { background: linear-gradient(rgba(15, 13, 11, .48), rgba(15, 13, 11, .16) 24%, rgba(15, 13, 11, .16) 60%, rgba(15, 13, 11, .32)); }
-  .hb-in { padding-block: calc(var(--hb-img) - var(--header-h) - 10rem) 1.8rem; }
+  .hb-in { padding-block: clamp(7rem, calc(100svh - var(--header-h) - 28.6rem), calc(var(--hb-img) - var(--header-h) - 5.5rem)) 1.8rem; }
   .hb-copy { max-width: none; }
   .hb-bar { background: var(--espresso-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .hb-shop { margin-left: 0; }
