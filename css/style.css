@@ -139,7 +139,7 @@ h2 em { font-size: 1.12em; color: var(--gold-ink); }
 .ex-list { border-top: 1px solid var(--line); counter-reset: ex; }
 .ex-item { border-bottom: 1px solid var(--line); }
 .ex-btn { width: 100%; display: grid; grid-template-columns: 3.2rem 1fr auto auto; align-items: center; gap: 1rem; padding: 1.5rem 0; background: none; border: 0; cursor: pointer; text-align: left; }
-.ex-n { font: 300 1.35rem/1 var(--script); color: var(--gold); }
+.ex-n { font: 300 1.35rem/1 var(--script); color: var(--gold-ink); }
 .ex-name { font: 400 clamp(1.25rem, 2.3vw, 1.85rem)/1.15 var(--serif); text-transform: uppercase; letter-spacing: .03em; transition: color .3s, transform .5s var(--ease); }
 .ex-tag { font: 600 .62rem/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-ink); background: var(--blush); padding: .45rem .6rem; border-radius: 99px; }
 .ex-ico { width: 22px; height: 22px; color: var(--gold-ink); transition: transform .45s var(--ease); }
@@ -221,6 +221,7 @@ h2 em { font-size: 1.12em; color: var(--gold-ink); }
 .pdialog::backdrop { background: rgba(35, 27, 22, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .pdialog[open] { animation: pop .5s var(--ease) both; }
 .pdialog[open]::backdrop { animation: fade .4s both; }
+body:has(.pdialog[open]) .site-header { visibility: hidden; }
 @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } }
 .pd-in { display: grid; grid-template-columns: 1fr 1fr; max-height: inherit; }

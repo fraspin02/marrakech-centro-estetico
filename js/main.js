@@ -134,7 +134,7 @@
      risponde, o API_BASE è vuoto, la pagina mostra quelle.
      TODO-DEPLOY: indirizzo pubblico dell'API (es. https://api.<dominio>), senza "/" finale.
      L'API deve avere l'indirizzo di questo sito in SITE_ORIGINS. */
-  var API_BASE = '';
+  var API_BASE = 'https://api.centroesteticomarrakech.com';
   (function () {
     // Solo in locale: ?api=http://localhost:3000 per provare con l'API di sviluppo.
     if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
