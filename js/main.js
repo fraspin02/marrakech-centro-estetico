@@ -50,7 +50,7 @@
       el.style.transform = 'translate3d(0,' + off.toFixed(1) + 'px,0)';
     });
   }
-  onScroll();
+  window.requestAnimationFrame(onScroll);
 
   /* Menu mobile */
   var burger = $('#burger');
