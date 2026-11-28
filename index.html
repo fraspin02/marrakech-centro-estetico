@@ -40,7 +40,7 @@
 
 <script>document.documentElement.className += ' js';</script>
 <link rel="stylesheet" href="css/style.css?v=12">
-<link rel="stylesheet" href="css/hero-b.css?v=9">
+<link rel="stylesheet" href="css/hero-b.css?v=10">
 
 <script type="application/ld+json">
 {
@@ -143,7 +143,6 @@
   <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
   <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5Z"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
   <symbol id="o-star" viewBox="-11 -11 22 22"><polygon points="9.9,0 7,2.9 7,7 2.9,7 0,9.9 -2.9,7 -7,7 -7,2.9 -9.9,0 -7,-2.9 -7,-7 -2.9,-7 0,-9.9 2.9,-7 7,-7 7,-2.9" fill="none" stroke="currentColor" stroke-width="1.1"/><circle r="2" fill="currentColor"/></symbol>
 </svg>
@@ -175,21 +174,8 @@
         <source src="img/hero-video-720.webm" type="video/webm">
         <source src="img/hero-video-720.mp4" type="video/mp4">
       </video>
-      <button class="hb-pause" type="button" aria-label="Metti in pausa il video" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg></button>
-    </div>
-    <script>
-      (function () {
-        var v = document.getElementById('hb-video'), b = v.parentNode.querySelector('.hb-pause');
-        var stop = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
-        function set(paused) {
-          if (paused) v.pause(); else v.play().catch(function () {});
-          b.setAttribute('aria-pressed', paused); b.setAttribute('aria-label', paused ? 'Riproduci il video' : 'Metti in pausa il video');
-          b.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
-        }
-        if (stop) { v.removeAttribute('autoplay'); v.preload = 'none'; set(true); }
-        b.addEventListener('click', function () { set(!v.paused); });
-      })();
-    </script>
+</div>
+    <script>(function () { var v = document.getElementById('hb-video'); v.muted = true; var p = v.play(); if (p) p.catch(function () { document.addEventListener('touchstart', function () { v.play(); }, { once: true }); }); })();</script>
 
     <div class="wrap hb-in">
       <div class="hb-copy">
